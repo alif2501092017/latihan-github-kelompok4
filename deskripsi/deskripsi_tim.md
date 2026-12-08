@@ -1,9 +1,5 @@
 # Tim Pengembang - Website Gym
 
-Dokumen ini berisi informasi mengenai daftar anggota tim pengembang proyek **Website Gym** beserta pembagian tugas dan peran dalam pembangunan fitur aplikasi.
-
----
-
 ## Daftar Anggota & Pembagian Tugas (Features Contribution)
 
 Berikut adalah rincian peran masing-masing anggota tim dalam mengembangkan fitur sistem:
