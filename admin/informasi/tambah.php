@@ -1,23 +1,25 @@
 <?php
-$page_title = 'Tambah Fasilitas — Pangeran Gym';
+$page_title = 'Tambah Informasi — Pangeran Gym';
 require_once __DIR__ . '/../../includes/header_admin.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
-    $nama = trim($_POST['nama'] ?? '');
-    $keterangan = trim($_POST['keterangan'] ?? '');
+    $judul = trim($_POST['judul'] ?? '');
+    $isi   = trim($_POST['isi'] ?? '');
+    $tanggal = $_POST['tanggal'] ?? date('Y-m-d');
+    $uid   = user_login()['id'];
 
-    if ($nama === '') {
-        flash('error', 'Nama fasilitas wajib diisi.');
+    if ($judul === '' || $isi === '') {
+        flash('error', 'Judul dan isi konten wajib diisi.');
     } else {
-        $gambar = upload_file('gambar', 'fasilitas');
-        $st = $koneksi->prepare("INSERT INTO fasilitas (nama, keterangan, gambar) VALUES (?, ?, ?)");
-        $st->bind_param('sss', $nama, $keterangan, $gambar);
+        $gambar = upload_file('gambar', 'informasi');
+        $st = $koneksi->prepare("INSERT INTO informasi (judul, isi, tanggal, gambar, dibuat_oleh) VALUES (?, ?, ?, ?, ?)");
+        $st->bind_param('ssssi', $judul, $isi, $tanggal, $gambar, $uid);
         if ($st->execute()) {
-            flash('success', 'Fasilitas berhasil ditambahkan.');
+            flash('success', 'Informasi berhasil ditambahkan.');
             go('index.php');
         } else {
-            flash('error', 'Gagal menyimpan fasilitas.');
+            flash('error', 'Gagal menambahkan informasi.');
         }
     }
 }
@@ -25,25 +27,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="row justify-content-center">
   <div class="col-lg-7">
     <div class="card card-pg">
-      <div class="card-header fw-bold">Tambah Fasilitas Gym Baru</div>
+      <div class="card-header fw-bold">Tambah Informasi Baru</div>
       <div class="card-body">
         <form method="post" enctype="multipart/form-data">
           <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
           <div class="mb-3">
-            <label for="nama" class="form-label">Nama Fasilitas</label>
-            <input type="text" class="form-control" id="nama" name="nama" required>
+            <label class="form-label">Judul Informasi</label>
+            <input type="text" name="judul" class="form-control" required>
           </div>
           <div class="mb-3">
-            <label for="keterangan" class="form-label">Keterangan</label>
-            <textarea class="form-control" id="keterangan" name="keterangan" rows="4" required></textarea>
+            <label class="form-label">Tanggal</label>
+            <input type="date" name="tanggal" class="form-control" value="<?= date('Y-m-d') ?>" required>
           </div>
           <div class="mb-3">
-            <label for="gambar" class="form-label">Foto Fasilitas (Opsional)</label>
-            <input type="file" class="form-control" id="gambar" name="gambar" accept="image/*">
-            <div class="form-text text-secondary">Format: JPG, JPEG, PNG, WEBP (Maks. 3 MB).</div>
+            <label class="form-label">Isi Konten</label>
+            <textarea name="isi" class="form-control" rows="5" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Gambar Banner (Opsional)</label>
+            <input type="file" name="gambar" class="form-control" accept="image/*">
           </div>
           <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-pg">Simpan Fasilitas</button>
+            <button type="submit" class="btn btn-pg">Simpan Informasi</button>
             <a href="index.php" class="btn btn-outline-light">Kembali</a>
           </div>
         </form>

@@ -1,12 +1,17 @@
 <?php
-$page_title = 'Kelola Fasilitas — Pangeran Gym';
+$page_title = 'Kelola Informasi — Pangeran Gym';
 require_once __DIR__ . '/../../includes/header_admin.php';
 
-$result = $koneksi->query("SELECT * FROM fasilitas ORDER BY id DESC");
+$result = $koneksi->query(
+    "SELECT i.*, u.nama AS pembuat
+     FROM informasi i
+     LEFT JOIN users u ON u.id = i.dibuat_oleh
+     ORDER BY i.tanggal DESC, i.id DESC"
+);
 ?>
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h4 fw-bold mb-0">Daftar Fasilitas Gym</h1>
-  <a href="tambah.php" class="btn btn-pg btn-sm">+ Tambah Fasilitas</a>
+  <h1 class="h4 fw-bold mb-0">Daftar Informasi &amp; Pengumuman</h1>
+  <a href="tambah.php" class="btn btn-pg btn-sm">+ Tambah Informasi</a>
 </div>
 
 <div class="card card-pg">
@@ -15,9 +20,9 @@ $result = $koneksi->query("SELECT * FROM fasilitas ORDER BY id DESC");
       <thead>
         <tr>
           <th>No</th>
-          <th>Foto</th>
-          <th>Nama Fasilitas</th>
-          <th>Keterangan</th>
+          <th>Judul</th>
+          <th>Tanggal</th>
+          <th>Gambar</th>
           <th class="text-end">Aksi</th>
         </tr>
       </thead>
@@ -27,17 +32,20 @@ $result = $koneksi->query("SELECT * FROM fasilitas ORDER BY id DESC");
             <tr>
               <td><?= $no++ ?></td>
               <td>
+                <div class="fw-semibold"><?= e($row['judul']) ?></div>
+                <div class="small text-secondary"><?= e(mb_strimwidth($row['isi'], 0, 80, '...')) ?></div>
+              </td>
+              <td class="small"><?= e($row['tanggal']) ?></td>
+              <td>
                 <?php if (!empty($row['gambar'])): ?>
-                  <img src="../../uploads/fasilitas/<?= e($row['gambar']) ?>" alt="Foto" width="72" height="48" class="rounded object-fit-cover">
+                  <img src="../../uploads/informasi/<?= e($row['gambar']) ?>" width="72" height="48" class="rounded object-fit-cover" alt="Gambar">
                 <?php else: ?>
                   <span class="text-secondary small">-</span>
                 <?php endif; ?>
               </td>
-              <td class="fw-semibold"><?= e($row['nama']) ?></td>
-              <td class="small text-secondary"><?= e($row['keterangan'] ?? '-') ?></td>
               <td class="text-end">
                 <a href="edit.php?id=<?= (int) $row['id'] ?>" class="btn btn-warning btn-sm">Edit</a>
-                <form method="post" action="hapus.php" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus fasilitas ini?')">
+                <form method="post" action="hapus.php" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus informasi ini?')">
                   <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
                   <input type="hidden" name="id" value="<?= (int) $row['id'] ?>">
                   <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
@@ -46,7 +54,7 @@ $result = $koneksi->query("SELECT * FROM fasilitas ORDER BY id DESC");
             </tr>
           <?php endwhile; ?>
         <?php else: ?>
-          <tr><td colspan="5" class="text-center text-secondary py-4">Belum ada data fasilitas.</td></tr>
+          <tr><td colspan="5" class="text-center text-secondary py-4">Belum ada informasi.</td></tr>
         <?php endif; ?>
       </tbody>
     </table>

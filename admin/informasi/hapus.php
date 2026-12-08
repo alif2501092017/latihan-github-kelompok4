@@ -6,24 +6,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $id = (int) ($_POST['id'] ?? 0);
 
-    $st = $koneksi->prepare("SELECT gambar FROM fasilitas WHERE id = ?");
+    $st = $koneksi->prepare("SELECT gambar FROM informasi WHERE id = ?");
     $st->bind_param('i', $id);
     $st->execute();
-    $row = $st->get_result()->fetch_assoc();
+    $data = $st->get_result()->fetch_assoc();
 
-    if ($row && !empty($row['gambar'])) {
-        $path = __DIR__ . '/../../uploads/fasilitas/' . $row['gambar'];
+    if ($data && !empty($data['gambar'])) {
+        $path = __DIR__ . '/../../uploads/informasi/' . $data['gambar'];
         if (file_exists($path)) {
             unlink($path);
         }
     }
 
-    $del = $koneksi->prepare("DELETE FROM fasilitas WHERE id = ?");
+    $del = $koneksi->prepare("DELETE FROM informasi WHERE id = ?");
     $del->bind_param('i', $id);
     if ($del->execute()) {
-        flash('success', 'Fasilitas berhasil dihapus.');
+        flash('success', 'Informasi berhasil dihapus.');
     } else {
-        flash('error', 'Gagal menghapus fasilitas.');
+        flash('error', 'Gagal menghapus informasi.');
     }
 }
 go('index.php');
