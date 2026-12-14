@@ -2,13 +2,13 @@
 $page_title = 'Dashboard Admin — Pangeran Gym';
 require_once __DIR__ . '/../includes/header_admin.php';
 
-$totMember   = (int) ($koneksi->query("SELECT COUNT(*) c FROM members")->fetch_assoc()['c'] ?? 0);
+$totMember = (int) ($koneksi->query("SELECT COUNT(*) c FROM members")->fetch_assoc()['c'] ?? 0);
 $aktifMember = (int) ($koneksi->query("SELECT COUNT(*) c FROM members WHERE status = 'aktif'")->fetch_assoc()['c'] ?? 0);
-$pendingPay  = (int) ($koneksi->query("SELECT COUNT(*) c FROM pembayaran WHERE status = 'menunggu'")->fetch_assoc()['c'] ?? 0);
-$jatuhTempo  = (int) ($koneksi->query("SELECT COUNT(*) c FROM v_member_jatuh_tempo")->fetch_assoc()['c'] ?? 0);
+$pendingPay = (int) ($koneksi->query("SELECT COUNT(*) c FROM pembayaran WHERE status = 'menunggu'")->fetch_assoc()['c'] ?? 0);
+$jatuhTempo = (int) ($koneksi->query("SELECT COUNT(*) c FROM v_member_jatuh_tempo")->fetch_assoc()['c'] ?? 0);
 
 $recentPay = $koneksi->query(
-    "SELECT p.*, m.no_member, u.nama AS nama_member, pk.nama AS nama_paket
+  "SELECT p.*, m.no_member, u.nama AS nama_member, pk.nama AS nama_paket
      FROM pembayaran p
      JOIN members m ON m.id = p.member_id
      JOIN users u ON u.id = m.user_id
@@ -90,11 +90,11 @@ $recentPay = $koneksi->query(
               <td><?= rupiah($r['total']) ?></td>
               <td>
                 <?php
-                  $badge = match ($r['status']) {
-                      'disetujui' => 'success',
-                      'ditolak'   => 'danger',
-                      default     => 'warning text-dark',
-                  };
+                $badge = match ($r['status']) {
+                  'disetujui' => 'success',
+                  'ditolak' => 'danger',
+                  default => 'warning text-dark',
+                };
                 ?>
                 <span class="badge bg-<?= $badge ?>"><?= e(ucfirst($r['status'])) ?></span>
               </td>
@@ -102,7 +102,9 @@ $recentPay = $koneksi->query(
             </tr>
           <?php endwhile; ?>
         <?php else: ?>
-          <tr><td colspan="6" class="text-center text-secondary py-4">Belum ada transaksi pembayaran.</td></tr>
+          <tr>
+            <td colspan="6" class="text-center text-secondary py-4">Belum ada transaksi pembayaran.</td>
+          </tr>
         <?php endif; ?>
       </tbody>
     </table>
