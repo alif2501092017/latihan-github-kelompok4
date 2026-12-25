@@ -4,7 +4,7 @@
 - **Periode sprint** · 
 - **Sprint Goal** · Menyelesaikan semua yang ada disprint 2
 
-Tambahkan satu baris setelah setiap sesi. Cantumkan nomor Issue atau ID PBI
+ Tambahkan satu baris setelah setiap sesi. Cantumkan nomor Issue atau ID PBI
 jika relevan. Isi “Tidak ada” jika tidak ada hambatan.
 
 | Tanggal | Peserta | Progres menuju Sprint Goal | Rencana sampai Daily berikutnya | Hambatan dan tindak lanjut | Video YouTube |
